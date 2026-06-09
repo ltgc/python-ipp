@@ -225,6 +225,7 @@ class IPP:
         document_format: str = "application/octet-stream",
         copies: int = 1,
         fidelity: bool = False,
+        job_name: str | None = None,
     ):
         """Print a document."""
         job_attrs = {
@@ -237,7 +238,7 @@ class IPP:
             IppOperation.PRINT_JOB,
             {
                 "operation-attributes-tag": {
-                    "job-name": filename,
+                    "job-name": job_name or filename,
                     "document-format": document_format,
                     "ipp-attribute-fidelity": fidelity,
                 },
